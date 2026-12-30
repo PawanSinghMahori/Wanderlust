@@ -3,7 +3,7 @@
     <div class="col-8 offset-2">
     <h3> <%= listing.title %> </h3><br>
 </div>
-<div class="card col-6 offset-2">
+<div class="col-6 offset-2 show-card listing-card">
     <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image"><br>
     <div class="card-body">
         <p class="card-text">
@@ -32,17 +32,37 @@
 <div class="col-6 offset-2">
     <hr> <!-- horizontal line -->
     <h4> Leave a Review</h4>
-    <form>
+    <form action="/listings/<%= listing._id %>/reviews" method="POST" noValidate class="needs-validation">
         <div class="mb-3  mt-3"><br>
             <label for="rating" class="form-label"> Rating</label>
             <input type="range" name="review[rating]" id="rating" min="1" max="5" class ="form-range">
         </div>
         <div class="mb-3 mt-3">
             <label for="comment" class="form-label"> Comments</label><br>
-            <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"></textarea></textarea>
+            <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control" required></textarea>
+            <div class="invalid-feedback">
+                Please enter your comments.
+            </div>
         </div><br>
         <button class="btn btn-outline-dark"> Submit </button>
-
     </form>
+
+    <hr> <!-- horizontal line -->
+    <p><b>Reviews:</b> </p>
+    <div class="listing-card col-6 mb-3 ms-3"></div>
+    <% for (review of listing.reviews) { %>
+       <div class="listing-card mb-3">
+           <div class="card-body">
+            <h5 class="card-title"> Jane doe</h5>
+               <p class="card-text"><%= review.comment %></p>
+               <p class="card-text">Rating: <%= review.rating %> Stars </p>
+           </div>
+           <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"  class="m-0">
+               <button type="submit" class="btn btn-danger">Delete</button>
+           </form>
+           <br>
+    <% } %>
+
+
 </div>
 </div>

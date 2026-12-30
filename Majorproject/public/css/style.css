@@ -56,19 +56,20 @@ body{
     font-size: 1.2rem;
 }
 
-.card{
-    border:none !important;
-    margin-bottom: 2rem;
-}
-
 .card-img-top {
     width: 100% !important;
     height: 20rem !important;
     object-fit: cover !important;
     border-radius: 1rem !important;
 }
-
-.card {
+.listing-carddd {
+    border: 1px solid #dee2e6 !important;
+    margin-bottom: 2rem;
+    background-color: #f8f9fa !important;
+    border-radius: 1rem !important;
+    padding: 2rem !important;
+}
+.show-card {
     border: none !important;
     margin-bottom: 2rem;
 }
